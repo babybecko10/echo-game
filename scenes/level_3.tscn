@@ -1,0 +1,158 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/goal.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/weight_plate.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/moving_platform.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="plate_shape"]
+size = Vector2(60, 14)
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(40, 400)
+
+[sub_resource type="RectangleShape2D" id="ledge_shape"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="goal_shape"]
+size = Vector2(50, 14)
+
+[node name="Level3" type="Node2D" groups=["game_manager"]]
+script = ExtResource("1")
+level_display_name = "Level 3 - The Elevator"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.12, 0.1, 0.15, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="EchoCount" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+text = "Echoes: 0"
+
+[node name="HintLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 660.0
+offset_right = 700.0
+offset_bottom = 710.0
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="LevelName" type="Label" parent="UI"]
+offset_left = 900.0
+offset_top = 20.0
+offset_right = 1260.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+text = ""
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 700)
+collision_layer = 2
+
+[node name="Sprite" type="ColorRect" parent="Floor"]
+offset_left = -640.0
+offset_top = -20.0
+offset_right = 640.0
+offset_bottom = 20.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(800, 550)
+collision_layer = 2
+
+[node name="Sprite" type="ColorRect" parent="WallRight"]
+offset_left = -20.0
+offset_top = -200.0
+offset_right = 20.0
+offset_bottom = 200.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("wall_shape")
+
+[node name="GoalLedge" type="StaticBody2D" parent="."]
+position = Vector2(900, 480)
+collision_layer = 2
+
+[node name="Sprite" type="ColorRect" parent="GoalLedge"]
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+color = Color(0.4, 0.35, 0.3, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="GoalLedge"]
+shape = SubResource("ledge_shape")
+
+[node name="WeightPlate" type="Area2D" parent="."]
+position = Vector2(400, 673)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("3")
+
+[node name="Sprite" type="ColorRect" parent="WeightPlate"]
+offset_left = -30.0
+offset_top = -7.0
+offset_right = 30.0
+offset_bottom = 7.0
+color = Color(1, 0, 0, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="WeightPlate"]
+shape = SubResource("plate_shape")
+
+[node name="ElevatorPlatform" type="AnimatableBody2D" parent="."]
+position = Vector2(650, 670)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4")
+move_direction = Vector2(0, -1)
+move_distance = 220.0
+move_speed = 120.0
+requires_weight = true
+linked_weight_plate = NodePath("../WeightPlate")
+
+[node name="Sprite" type="ColorRect" parent="ElevatorPlatform"]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+color = Color(0.5, 0.4, 0.8, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="ElevatorPlatform"]
+shape = SubResource("platform_shape")
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(950, 450)
+collision_mask = 1
+script = ExtResource("2")
+next_level_scene = "res://scenes/level_4.tscn"
+
+[node name="Sprite" type="ColorRect" parent="Goal"]
+offset_left = -25.0
+offset_top = -30.0
+offset_right = 25.0
+offset_bottom = 0.0
+color = Color(1, 0.85, 0, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("goal_shape")
